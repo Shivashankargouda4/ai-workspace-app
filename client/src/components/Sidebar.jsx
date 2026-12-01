@@ -28,12 +28,12 @@ export default function Sidebar() {
   return (
     <>
       {/* Desktop Sidebar (hidden on mobile) */}
-      <aside className="hidden md:flex w-64 bg-slate-900 text-slate-300 flex-col min-h-[calc(100vh-4rem)] border-r border-slate-800 shrink-0">
+      <aside className="hidden md:flex w-64 bg-gradient-to-b from-slate-950 via-slate-900 to-indigo-950/95 text-slate-300 flex-col min-h-[calc(100vh-4rem)] border-r border-slate-800/80 shrink-0 shadow-xl">
         <div className="p-4 flex-1">
-          <div className="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <div className="px-3 py-2 text-[11px] font-bold uppercase tracking-widest text-slate-500">
             Navigation
           </div>
-          <nav className="space-y-1">
+          <nav className="space-y-1.5 mt-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -42,10 +42,10 @@ export default function Sidebar() {
                   to={item.path}
                   end={item.path === '/'}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+                    `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
                       isActive
-                        ? 'bg-brand-600 text-white shadow-sm'
-                        : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'
+                        ? 'bg-gradient-to-r from-brand-500 to-indigo-600 text-white shadow-lg shadow-brand-600/25 font-semibold'
+                        : 'text-slate-400 hover:bg-white/5 hover:text-white'
                     }`
                   }
                 >
@@ -57,10 +57,13 @@ export default function Sidebar() {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-slate-800">
-          <div className="bg-slate-800/60 rounded-lg p-3 text-xs text-slate-400">
-            <span className="font-semibold text-slate-200 block mb-1">ML Status</span>
-            Delay Predictor v1.0 active
+        <div className="p-4 border-t border-slate-800/80">
+          <div className="bg-gradient-to-br from-slate-800/80 to-indigo-950/80 border border-slate-700/60 rounded-xl p-3.5 text-xs text-slate-300 shadow-inner">
+            <div className="flex items-center gap-2 mb-1">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="font-semibold text-white">ML Status</span>
+            </div>
+            <p className="text-slate-400 text-[11px]">Delay Predictor v1.0 active</p>
           </div>
         </div>
       </aside>

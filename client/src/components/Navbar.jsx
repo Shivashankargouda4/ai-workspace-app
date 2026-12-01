@@ -127,16 +127,16 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="bg-white border-b border-slate-200 h-16 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30">
-        <Link to="/" className="flex items-center gap-3 min-w-0">
-          <div className="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white font-bold text-lg shadow-sm shrink-0">
+      <header className="bg-white/85 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 h-16 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-30 shadow-sm">
+        <Link to="/" className="flex items-center gap-3 min-w-0 group">
+          <div className="w-9 h-9 bg-gradient-to-br from-brand-500 to-indigo-600 rounded-xl flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-brand-600/25 shrink-0 group-hover:scale-105 transition">
             W
           </div>
           <div className="min-w-0">
-            <h1 className="font-semibold text-slate-800 text-sm sm:text-base leading-tight truncate">
+            <h1 className="font-bold text-slate-800 dark:text-white text-sm sm:text-base leading-tight truncate tracking-tight">
               Collaborative Workspace
             </h1>
-            <span className="text-xs text-slate-500 hidden sm:block">AI &amp; Predictive Analytics</span>
+            <span className="text-[11px] font-medium text-brand-600 dark:text-brand-400 hidden sm:block">AI &amp; Predictive Analytics</span>
           </div>
         </Link>
 
@@ -144,7 +144,7 @@ export default function Navbar() {
           <Link
             to="/team"
             title="Team & Invites"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-brand-50 hover:text-brand-700 rounded-lg transition"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100/90 dark:bg-slate-800 hover:bg-brand-50 dark:hover:bg-brand-950/60 hover:text-brand-700 dark:hover:text-brand-300 rounded-xl transition border border-slate-200/70 dark:border-slate-700"
           >
             <Users className="w-4 h-4" />
             <span className="hidden sm:inline">Team</span>
@@ -159,19 +159,19 @@ export default function Navbar() {
             title="Notifications"
             className={`relative p-2 rounded-full transition ${
               openMenu === 'notifications'
-                ? 'bg-brand-50 text-brand-700'
-                : 'text-slate-500 hover:text-slate-700 hover:bg-slate-100'
+                ? 'bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300'
+                : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
             <Bell className="w-5 h-5" />
             {totalBadgeCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 bg-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
                 {totalBadgeCount > 9 ? '9+' : totalBadgeCount}
               </span>
             )}
           </button>
 
-          <div className="h-6 w-px bg-slate-200"></div>
+          <div className="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
 
           {/* Clickable Profile Trigger */}
           <button
@@ -179,18 +179,20 @@ export default function Navbar() {
             onClick={toggleProfile}
             aria-expanded={openMenu === 'profile'}
             aria-label="Account profile"
-            className={`flex items-center gap-2.5 px-2 py-1 rounded-lg transition text-left ${
-              openMenu === 'profile' ? 'bg-slate-100' : 'hover:bg-slate-50'
+            className={`flex items-center gap-2.5 px-2 py-1 rounded-xl transition text-left ${
+              openMenu === 'profile'
+                ? 'bg-slate-100 dark:bg-slate-800'
+                : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'
             }`}
           >
             <img
               src={user?.avatar_url || 'https://api.dicebear.com/7.x/avataaars/svg?seed=User'}
               alt={user?.name}
-              className="w-8 h-8 rounded-full border border-slate-200 bg-slate-50 shrink-0"
+              className="w-8 h-8 rounded-full object-cover ring-2 ring-brand-500/20 border border-slate-200 dark:border-slate-700 bg-slate-50 shrink-0"
             />
             <div className="hidden sm:block text-left">
-              <p className="text-sm font-medium text-slate-800 leading-tight">{user?.name}</p>
-              <p className="text-xs text-slate-500">{user?.email}</p>
+              <p className="text-sm font-semibold text-slate-800 dark:text-white leading-tight">{user?.name}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{user?.email}</p>
             </div>
             <ChevronDown className="w-4 h-4 text-slate-400 hidden sm:block" />
           </button>

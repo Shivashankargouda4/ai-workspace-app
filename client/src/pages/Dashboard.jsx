@@ -103,29 +103,33 @@ export default function Dashboard() {
       title: 'Total Tasks',
       value: loadingMetrics ? '...' : String(analytics?.summary?.total_tasks ?? tasks.length),
       icon: CheckCircle2,
-      color: 'text-brand-600',
-      bg: 'bg-brand-50',
+      color: 'text-white',
+      bg: 'bg-gradient-to-br from-brand-500 to-sky-600 shadow-md shadow-brand-500/25',
+      accent: 'from-brand-500 to-sky-400',
     },
     {
       title: 'In Progress',
       value: loadingMetrics ? '...' : String(inProgressCount),
       icon: Clock,
-      color: 'text-amber-600',
-      bg: 'bg-amber-50',
+      color: 'text-white',
+      bg: 'bg-gradient-to-br from-amber-500 to-orange-500 shadow-md shadow-amber-500/25',
+      accent: 'from-amber-500 to-orange-400',
     },
     {
       title: 'Delay Risk (High)',
       value: loadingMetrics ? '...' : String(highRiskCount),
       icon: AlertTriangle,
-      color: 'text-rose-600',
-      bg: 'bg-rose-50',
+      color: 'text-white',
+      bg: 'bg-gradient-to-br from-rose-500 to-pink-600 shadow-md shadow-rose-500/25',
+      accent: 'from-rose-500 to-pink-500',
     },
     {
       title: 'Active Members',
       value: loadingMetrics ? '...' : String(analytics?.member_workload?.length ?? 0),
       icon: Users,
-      color: 'text-emerald-600',
-      bg: 'bg-emerald-50',
+      color: 'text-white',
+      bg: 'bg-gradient-to-br from-emerald-500 to-teal-600 shadow-md shadow-emerald-500/25',
+      accent: 'from-emerald-500 to-teal-400',
     },
   ];
 
@@ -197,13 +201,17 @@ export default function Dashboard() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">Workspace Dashboard</h2>
-          <p className="text-sm text-slate-500">Real-time overview of tasks, team activity, and predictive delay alerts.</p>
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Workspace Dashboard
+          </h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            Real-time overview of tasks, team activity, and predictive delay alerts.
+          </p>
         </div>
         <button
           type="button"
           onClick={loadDashboardData}
-          className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-sm font-medium transition shadow-sm"
+          className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-semibold transition shadow-sm"
         >
           <RefreshCw className={`w-4 h-4 ${loadingMetrics ? 'animate-spin' : ''}`} />
           Refresh
@@ -215,15 +223,23 @@ export default function Dashboard() {
         {stats.map((stat, idx) => {
           const Icon = stat.icon;
           return (
-            <div key={idx} className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-slate-500">{stat.title}</span>
-                <div className={`p-2 rounded-lg ${stat.bg}`}>
+            <div
+              key={idx}
+              className="relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${stat.accent}`} />
+              <div className="flex items-center justify-between pt-1">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  {stat.title}
+                </span>
+                <div className={`p-2.5 rounded-xl ${stat.bg}`}>
                   <Icon className={`w-5 h-5 ${stat.color}`} />
                 </div>
               </div>
               <div className="mt-3">
-                <span className="text-3xl font-bold text-slate-800">{stat.value}</span>
+                <span className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  {stat.value}
+                </span>
               </div>
             </div>
           );
@@ -231,23 +247,36 @@ export default function Dashboard() {
       </div>
 
       {/* Predictive ML Insights Card */}
-      <div className="bg-gradient-to-r from-slate-900 to-indigo-950 rounded-xl p-6 text-white shadow-md">
-        <div className="flex items-center gap-3 mb-2">
-          <TrendingUp className="w-5 h-5 text-brand-400" />
-          <h3 className="font-semibold text-lg text-white">Machine Learning Delay Forecasting</h3>
+      <div className="relative overflow-hidden bg-gradient-to-r from-slate-950 via-indigo-950 to-sky-950 rounded-2xl p-6 text-white shadow-xl border border-indigo-500/20">
+        <div className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-brand-400/15 blur-2xl" />
+        <div className="relative flex flex-wrap items-center justify-between gap-3 mb-2">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-xl bg-white/10 border border-white/15">
+              <TrendingUp className="w-5 h-5 text-brand-300" />
+            </div>
+            <h3 className="font-bold text-lg text-white tracking-tight">Machine Learning Delay Forecasting</h3>
+          </div>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            Random Forest Active
+          </span>
         </div>
-        <p className="text-sm text-slate-300 max-w-2xl">
+        <p className="relative text-sm text-slate-300 max-w-2xl leading-relaxed">
           The Random Forest delay prediction model actively analyzes historical midpoint progress, task complexity, and team workload to proactively highlight at-risk deadlines before they slip.
         </p>
       </div>
 
       {/* AI Assistant Section */}
-      <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-indigo-600" />
-          <h3 className="font-semibold text-slate-800 text-base">AI Assistant (Document Summarizer & Action Item Extractor)</h3>
+      <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-4">
+        <div className="flex items-center gap-2.5">
+          <div className="p-2 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-sm">
+            <Sparkles className="w-4 h-4" />
+          </div>
+          <h3 className="font-bold text-slate-900 dark:text-white text-base">
+            AI Assistant (Document Summarizer &amp; Action Item Extractor)
+          </h3>
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-slate-500 dark:text-slate-400">
           Enter meeting notes, sprint updates, or chat messages. The AI service will generate concise executive summaries and extract structured task action items.
         </p>
 
@@ -256,21 +285,21 @@ export default function Dashboard() {
           value={aiInput}
           onChange={(e) => setAiInput(e.target.value)}
           placeholder="Paste meeting discussion notes or project updates here..."
-          className="w-full px-4 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+          className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm dark:text-white transition"
         />
 
         <div className="flex flex-wrap gap-3">
           <button
             onClick={handleSummarize}
             disabled={loadingAi}
-            className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition shadow-sm disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-xl text-sm font-semibold transition shadow-md shadow-indigo-600/20 disabled:opacity-50"
           >
             <Sparkles className="w-4 h-4" /> Summarize Text
           </button>
           <button
             onClick={handleExtractActionItems}
             disabled={loadingAi}
-            className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-medium transition shadow-sm disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white rounded-xl text-sm font-semibold transition shadow-sm disabled:opacity-50"
           >
             <CheckCircle2 className="w-4 h-4" /> Extract Action Items
           </button>
@@ -346,30 +375,30 @@ export default function Dashboard() {
       </div>
 
       {/* Recent Activity Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200">
-          <h3 className="font-semibold text-slate-800 text-base">Key Tasks & Risk Assessments</h3>
+      <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+          <h3 className="font-bold text-slate-900 dark:text-white text-base">Key Tasks &amp; Risk Assessments</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+              <tr className="bg-slate-50/80 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
                 <th className="py-3 px-6">Task</th>
                 <th className="py-3 px-6">Priority</th>
                 <th className="py-3 px-6">Status</th>
                 <th className="py-3 px-6">ML Risk Assessment</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-sm">
+            <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800 text-sm">
               {loadingMetrics ? (
                 <tr>
-                  <td colSpan={4} className="py-6 px-6 text-center text-slate-500">
+                  <td colSpan={4} className="py-6 px-6 text-center text-slate-500 dark:text-slate-400">
                     Loading live tasks &amp; ML predictions...
                   </td>
                 </tr>
               ) : tasks.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="py-6 px-6 text-center text-slate-500">
+                  <td colSpan={4} className="py-6 px-6 text-center text-slate-500 dark:text-slate-400">
                     No tasks created in this workspace yet. Visit Kanban to create a task.
                   </td>
                 </tr>
@@ -378,8 +407,8 @@ export default function Dashboard() {
                   const priorityStyle = PRIORITY_STYLES[task.priority] || PRIORITY_STYLES.medium;
                   const statusStyle = STATUS_STYLES[task.status] || STATUS_STYLES.todo;
                   return (
-                    <tr key={task.id} className="hover:bg-slate-50/60">
-                      <td className="py-4 px-6 font-medium text-slate-800">{task.title}</td>
+                    <tr key={task.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
+                      <td className="py-4 px-6 font-semibold text-slate-800 dark:text-slate-100">{task.title}</td>
                       <td className="py-4 px-6">
                         <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${priorityStyle.cls}`}>
                           {priorityStyle.label}
@@ -401,17 +430,17 @@ export default function Dashboard() {
       </div>
 
       {/* Live Audit History Viewer (task_status_history) */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center gap-2">
-          <History className="w-5 h-5 text-slate-500" />
-          <h3 className="font-semibold text-slate-800 text-base">
-            Recent Status Audit Trail (<code className="text-xs font-mono text-slate-500">task_status_history</code>)
+      <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2">
+          <History className="w-5 h-5 text-slate-500 dark:text-slate-400" />
+          <h3 className="font-bold text-slate-900 dark:text-white text-base">
+            Recent Status Audit Trail (<code className="text-xs font-mono text-slate-500 dark:text-slate-400">task_status_history</code>)
           </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider">
+              <tr className="bg-slate-50/80 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
                 <th className="py-3 px-6">Task</th>
                 <th className="py-3 px-6">Transition</th>
                 <th className="py-3 px-6">Progress</th>
@@ -419,23 +448,23 @@ export default function Dashboard() {
                 <th className="py-3 px-6">Timestamp</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-sm">
+            <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800 text-sm">
               {auditHistory.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-5 px-6 text-center text-slate-500">
+                  <td colSpan={5} className="py-5 px-6 text-center text-slate-500 dark:text-slate-400">
                     No status transitions recorded yet.
                   </td>
                 </tr>
               ) : (
                 auditHistory.slice(0, 10).map((row) => (
-                  <tr key={row.id} className="hover:bg-slate-50/60">
-                    <td className="py-3 px-6 font-medium text-slate-800">{row.task_title}</td>
-                    <td className="py-3 px-6 text-xs font-mono text-slate-700">
+                  <tr key={row.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
+                    <td className="py-3 px-6 font-semibold text-slate-800 dark:text-slate-100">{row.task_title}</td>
+                    <td className="py-3 px-6 text-xs font-mono text-slate-700 dark:text-slate-300">
                       {row.old_status ? `${row.old_status} -> ${row.new_status}` : `created (${row.new_status})`}
                     </td>
-                    <td className="py-3 px-6 text-xs text-slate-600">{row.new_progress}%</td>
-                    <td className="py-3 px-6 text-xs text-slate-600">{row.changed_by_name || 'System'}</td>
-                    <td className="py-3 px-6 text-xs text-slate-500">
+                    <td className="py-3 px-6 text-xs text-slate-600 dark:text-slate-300">{row.new_progress}%</td>
+                    <td className="py-3 px-6 text-xs text-slate-600 dark:text-slate-300">{row.changed_by_name || 'System'}</td>
+                    <td className="py-3 px-6 text-xs text-slate-500 dark:text-slate-400">
                       {new Date(row.changed_at).toLocaleString()}
                     </td>
                   </tr>
