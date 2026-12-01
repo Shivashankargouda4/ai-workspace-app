@@ -418,6 +418,35 @@ const revokeInvitation = async (req, res) => {
   }
 };
 
+// Ensure removing/leaving this admin will not orphan the organization
+const countOrgAdmins = async (client, orgId) => {
+  const adminCountRes = await client.query(
+    "SELECT COUNT(*)::int AS cnt FROM organization_members WHERE org_id = $1 AND role = 'admin'",
+    [orgId]
+  );
+  return adminCountRes.rows[0]?.cnt || 0;
+};
+
+// Detach a user from all org-scoped task assignments, workspaces, and org membership
+const detachMemberFromOrganization = async (client, orgId, userId) => {
+  await client.query(
+    `DELETE FROM task_assignees
+     WHERE user_id = $1 AND task_id IN (SELECT id FROM tasks WHERE org_id = $2)`,
+    [userId, orgId]
+  );
+
+  await client.query(
+    `DELETE FROM workspace_members
+     WHERE user_id = $1 AND workspace_id IN (SELECT id FROM workspaces WHERE org_id = $2)`,
+    [userId, orgId]
+  );
+
+  await client.query(
+    'DELETE FROM organization_members WHERE org_id = $1 AND user_id = $2',
+    [orgId, userId]
+  );
+};
+
 // Remove a member from an organization (Manager or Admin; only Admin can remove Admin)
 const removeMember = async (req, res) => {
   const client = await db.pool.connect();
@@ -428,7 +457,7 @@ const removeMember = async (req, res) => {
       return res.status(400).json({ error: 'Invalid member user ID.' });
     }
     if (targetUserId === req.user.id) {
-      return res.status(400).json({ error: 'You cannot remove yourself from the organization.' });
+      return res.status(400).json({ error: 'Use the Exit Group action to leave the organization yourself.' });
     }
 
     await client.query('BEGIN');
@@ -448,33 +477,12 @@ const removeMember = async (req, res) => {
       return res.status(403).json({ error: 'Only an organization Admin can remove another Admin.' });
     }
 
-    if (targetRole === 'admin') {
-      const adminCountRes = await client.query(
-        "SELECT COUNT(*)::int AS cnt FROM organization_members WHERE org_id = $1 AND role = 'admin'",
-        [orgId]
-      );
-      if ((adminCountRes.rows[0]?.cnt || 0) <= 1) {
-        await client.query('ROLLBACK');
-        return res.status(400).json({ error: 'Cannot remove the last remaining Admin of the organization.' });
-      }
+    if (targetRole === 'admin' && (await countOrgAdmins(client, orgId)) <= 1) {
+      await client.query('ROLLBACK');
+      return res.status(400).json({ error: 'Cannot remove the last remaining Admin of the organization.' });
     }
 
-    await client.query(
-      `DELETE FROM task_assignees
-       WHERE user_id = $1 AND task_id IN (SELECT id FROM tasks WHERE org_id = $2)`,
-      [targetUserId, orgId]
-    );
-
-    await client.query(
-      `DELETE FROM workspace_members
-       WHERE user_id = $1 AND workspace_id IN (SELECT id FROM workspaces WHERE org_id = $2)`,
-      [targetUserId, orgId]
-    );
-
-    await client.query(
-      'DELETE FROM organization_members WHERE org_id = $1 AND user_id = $2',
-      [orgId, targetUserId]
-    );
+    await detachMemberFromOrganization(client, orgId, targetUserId);
 
     await client.query('COMMIT');
     res.json({ message: 'Member removed from organization.', removedUserId: targetUserId });
@@ -482,6 +490,44 @@ const removeMember = async (req, res) => {
     await client.query('ROLLBACK');
     console.error('Remove member error:', error);
     res.status(500).json({ error: 'Failed to remove organization member.' });
+  } finally {
+    client.release();
+  }
+};
+
+// Allow a member (or non-sole admin) to exit/leave an organization voluntarily
+const leaveOrganization = async (req, res) => {
+  const client = await db.pool.connect();
+  try {
+    const orgId = Number(req.params.orgId);
+    const userId = req.user.id;
+
+    await client.query('BEGIN');
+
+    const memberRes = await client.query(
+      'SELECT role FROM organization_members WHERE org_id = $1 AND user_id = $2',
+      [orgId, userId]
+    );
+    if (memberRes.rows.length === 0) {
+      await client.query('ROLLBACK');
+      return res.status(404).json({ error: 'You are not a member of this organization.' });
+    }
+
+    if (memberRes.rows[0].role === 'admin' && (await countOrgAdmins(client, orgId)) <= 1) {
+      await client.query('ROLLBACK');
+      return res.status(400).json({
+        error: 'You are the sole remaining Admin. Another Admin must exist before you can exit this group.',
+      });
+    }
+
+    await detachMemberFromOrganization(client, orgId, userId);
+
+    await client.query('COMMIT');
+    res.json({ message: 'You have exited the organization.', leftOrgId: orgId });
+  } catch (error) {
+    await client.query('ROLLBACK');
+    console.error('Leave organization error:', error);
+    res.status(500).json({ error: 'Failed to exit organization.' });
   } finally {
     client.release();
   }
@@ -498,4 +544,5 @@ module.exports = {
   acceptInvitation,
   revokeInvitation,
   removeMember,
+  leaveOrganization,
 };

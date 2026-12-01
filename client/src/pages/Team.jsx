@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Users, UserPlus, Copy, Check, KeyRound, Building2, Shield, MessageCircle, AlertCircle, Trash2 } from 'lucide-react';
+import { Users, UserPlus, Copy, Check, KeyRound, Building2, Shield, MessageCircle, AlertCircle, Trash2, LogOut } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../api/client';
 import { useWorkspace } from '../context/WorkspaceContext';
@@ -47,8 +47,11 @@ export default function Team() {
   const [joinFeedback, setJoinFeedback] = useState(null);
   const [revokingInviteId, setRevokingInviteId] = useState(null);
   const [removingUserId, setRemovingUserId] = useState(null);
+  const [leavingOrg, setLeavingOrg] = useState(false);
 
   const canInvite = currentUserRole === 'admin' || currentUserRole === 'manager';
+  const adminCount = members.filter((m) => m.role === 'admin').length;
+  const isSoleAdmin = currentUserRole === 'admin' && adminCount <= 1;
 
   const loadPendingInvites = useCallback(async () => {
     if (!orgId || !canInvite) {
@@ -165,6 +168,29 @@ export default function Team() {
     }
   };
 
+  const handleLeaveOrg = async () => {
+    if (!orgId) return;
+    if (isSoleAdmin) {
+      toast.error('You are the sole Admin of this group. Another Admin must exist before you can exit.');
+      return;
+    }
+    const orgLabel = organization?.name || 'this organization';
+    if (!window.confirm(`Are you sure you want to exit ${orgLabel}? You will lose access to its workspaces and tasks.`)) {
+      return;
+    }
+    setLeavingOrg(true);
+    try {
+      await api.post(`/orgs/${orgId}/leave`);
+      localStorage.removeItem('activeOrgId');
+      toast.success(`You have exited ${orgLabel}.`);
+      await refreshWorkspace();
+    } catch (err) {
+      toast.error(err.response?.data?.error || 'Failed to exit organization.');
+    } finally {
+      setLeavingOrg(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -178,22 +204,39 @@ export default function Team() {
           </p>
         </div>
 
-        {organizations.length > 1 && (
-          <div className="flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-slate-400" />
-            <select
-              value={orgId || ''}
-              onChange={(e) => selectOrg(Number(e.target.value))}
-              className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 shadow-sm"
-            >
-              {organizations.map((org) => (
-                <option key={org.id} value={org.id}>
-                  {org.name} ({org.role})
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {organizations.length > 1 && (
+            <div className="flex items-center gap-2">
+              <Building2 className="w-4 h-4 text-slate-400" />
+              <select
+                value={orgId || ''}
+                onChange={(e) => selectOrg(Number(e.target.value))}
+                className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 shadow-sm"
+              >
+                {organizations.map((org) => (
+                  <option key={org.id} value={org.id}>
+                    {org.name} ({org.role})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          <button
+            type="button"
+            disabled={leavingOrg || isSoleAdmin}
+            onClick={handleLeaveOrg}
+            title={
+              isSoleAdmin
+                ? 'Sole Admin cannot exit. Another Admin must exist first.'
+                : `Exit ${organization?.name || 'organization'}`
+            }
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 rounded-lg text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <LogOut className="w-4 h-4" />
+            {leavingOrg ? 'Exiting...' : 'Exit Group'}
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -446,7 +489,21 @@ export default function Team() {
                           )}
                         </div>
                       ) : (
-                        <span className="text-[11px] text-slate-400">You</span>
+                        <div className="inline-flex items-center gap-2">
+                          <span className="text-[11px] text-slate-400">You</span>
+                          {!isSoleAdmin && (
+                            <button
+                              type="button"
+                              disabled={leavingOrg}
+                              onClick={handleLeaveOrg}
+                              title={`Exit ${organization?.name || 'group'}`}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-medium transition disabled:opacity-50"
+                            >
+                              <LogOut className="w-3.5 h-3.5" />
+                              {leavingOrg ? 'Exiting...' : 'Exit'}
+                            </button>
+                          )}
+                        </div>
                       )}
                     </td>
                   </tr>
