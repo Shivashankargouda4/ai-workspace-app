@@ -1214,11 +1214,13 @@ export default function Meet() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-            <Video className="w-6 h-6 text-brand-600" />
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
+            <span className="p-2 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white shadow-md shadow-brand-600/20">
+              <Video className="w-5 h-5" />
+            </span>
             Workspace Video Meetings
           </h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             WebRTC HD video, screen sharing, in-call chat &amp; AI action-item capture for your organization.
           </p>
         </div>
@@ -1227,7 +1229,7 @@ export default function Meet() {
           <select
             value={workspaceId || ''}
             onChange={(e) => setSelectedWorkspaceId(Number(e.target.value))}
-            className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 shadow-sm"
+            className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-700 dark:text-slate-200 shadow-sm"
           >
             {workspaces.map((ws) => (
               <option key={ws.id} value={ws.id}>
@@ -1242,21 +1244,21 @@ export default function Meet() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <form
           onSubmit={handleCreateMeeting}
-          className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3"
+          className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 space-y-3"
         >
-          <h3 className="text-sm font-bold text-slate-800">Start New Meeting</h3>
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white">Start New Meeting</h3>
           <div className="flex gap-2">
             <input
               type="text"
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="e.g. Daily Standup or Sprint Review"
-              className="flex-1 px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="flex-1 px-3.5 py-2 text-sm bg-slate-50/60 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
             <button
               type="submit"
               disabled={creating || newTitle.trim().length < 2 || !workspaceId}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-semibold transition disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white rounded-xl text-sm font-semibold transition shadow-md shadow-brand-600/20 disabled:opacity-50"
             >
               <Plus className="w-4 h-4" />
               {creating ? 'Starting...' : 'Start Call'}
@@ -1266,9 +1268,9 @@ export default function Meet() {
 
         <form
           onSubmit={handleJoinByCode}
-          className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3"
+          className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 space-y-3"
         >
-          <h3 className="text-sm font-bold text-slate-800">Join With Room Code or Link</h3>
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white">Join With Room Code or Link</h3>
           <div className="flex gap-2">
             <input
               type="text"
@@ -1278,26 +1280,26 @@ export default function Meet() {
                 if (joinCodeError) setJoinCodeError('');
               }}
               placeholder="Enter meet-xxxxxxxx or paste /meet/... link"
-              className="flex-1 px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="flex-1 px-3.5 py-2 text-sm bg-slate-50/60 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
             <button
               type="submit"
               disabled={!joinCodeInput.trim()}
-              className="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-semibold transition disabled:opacity-40"
+              className="px-4 py-2 bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white rounded-xl text-sm font-semibold transition disabled:opacity-40"
             >
               Join
             </button>
           </div>
           {joinCodeError && (
-            <p className="text-xs text-rose-600">{joinCodeError}</p>
+            <p className="text-xs text-rose-600 dark:text-rose-400">{joinCodeError}</p>
           )}
         </form>
       </div>
 
       {/* Existing Workspace Rooms */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
+      <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-5 space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-slate-800">Workspace Meeting Rooms</h3>
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white">Workspace Meeting Rooms</h3>
           <span className="text-xs text-slate-400">Encrypted org-only Socket.IO + WebRTC mesh</span>
         </div>
 
@@ -1305,9 +1307,9 @@ export default function Meet() {
           <p className="text-sm text-slate-400 py-6 text-center">Loading meetings...</p>
         ) : meetings.length === 0 ? (
           <div className="py-10 text-center space-y-2">
-            <Video className="w-10 h-10 text-slate-300 mx-auto" />
-            <p className="text-sm font-medium text-slate-700">No meetings yet</p>
-            <p className="text-xs text-slate-500">
+            <Video className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
+            <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">No meetings yet</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Start an instant call above and share the invite link with teammates in your organization.
             </p>
           </div>
@@ -1316,21 +1318,21 @@ export default function Meet() {
             {meetings.map((m) => (
               <div
                 key={m.id}
-                className="p-4 rounded-xl border border-slate-200 hover:border-brand-300 bg-slate-50/50 flex flex-col justify-between gap-3"
+                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-400 bg-slate-50/70 dark:bg-slate-800/50 flex flex-col justify-between gap-3 transition"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <div className="font-semibold text-slate-800">{m.title}</div>
-                    <div className="text-xs text-slate-500">
+                    <div className="font-bold text-slate-800 dark:text-white">{m.title}</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400">
                       Host: {m.host_name || 'Member'} • Code:{' '}
-                      <span className="font-mono text-slate-700">{m.room_code}</span>
+                      <span className="font-mono text-slate-700 dark:text-slate-200">{m.room_code}</span>
                     </div>
                   </div>
                   <span
                     className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold ${
                       m.active_participants > 0
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : 'bg-slate-100 text-slate-600'
+                        ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800'
+                        : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
                     }`}
                   >
                     <Users className="w-3 h-3" />
@@ -1339,7 +1341,7 @@ export default function Meet() {
                 </div>
 
                 {m.transcript && (
-                  <p className="text-xs text-slate-600 bg-white px-2.5 py-1.5 rounded border border-slate-200 line-clamp-2 flex items-center gap-1.5">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 line-clamp-2 flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     <span className="truncate">{m.transcript}</span>
                   </p>
@@ -1350,7 +1352,7 @@ export default function Meet() {
                     <button
                       type="button"
                       onClick={() => enterMeetingRoom(m)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold transition"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white rounded-xl text-xs font-semibold transition shadow-sm"
                     >
                       <Video className="w-3.5 h-3.5" />
                       Join Call
@@ -1358,7 +1360,7 @@ export default function Meet() {
                     <button
                       type="button"
                       onClick={() => copyRoomLink(m.room_code)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 rounded-lg text-xs font-medium transition"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-medium transition"
                     >
                       <Copy className="w-3.5 h-3.5" />
                       Copy Link
@@ -1369,7 +1371,7 @@ export default function Meet() {
                     type="button"
                     onClick={() => handleDeleteMeeting(m)}
                     title="Delete meeting room"
-                    className="p-1.5 text-slate-400 hover:text-rose-600 rounded transition"
+                    className="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg transition"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

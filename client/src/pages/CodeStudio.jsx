@@ -872,11 +872,13 @@ export default function CodeStudio() {
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-            <Code2 className="w-6 h-6 text-brand-600" />
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
+            <span className="p-2 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white shadow-md shadow-brand-600/20">
+              <Code2 className="w-5 h-5" />
+            </span>
             Collaborative Code Studio
           </h2>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             VS Code Monaco IDE synced over CRDT WebSockets with safe browser sandbox execution &amp; AI review.
           </p>
         </div>
@@ -885,7 +887,7 @@ export default function CodeStudio() {
           <select
             value={workspaceId || ''}
             onChange={(e) => setSelectedWorkspaceId(Number(e.target.value))}
-            className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 shadow-sm"
+            className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-700 dark:text-slate-200 shadow-sm"
           >
             {workspaces.map((ws) => (
               <option key={ws.id} value={ws.id}>

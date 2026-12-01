@@ -518,10 +518,14 @@ export default function Kanban() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">Project Kanban Board</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Project Kanban Board
+          </h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Click any card to edit assignees, comments &amp; audit trail. Status changes append to{' '}
-            <code className="bg-slate-100 px-1 py-0.5 rounded text-xs font-mono">task_status_history</code>.
+            <code className="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-xs font-mono text-slate-700 dark:text-slate-300">
+              task_status_history
+            </code>.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -529,14 +533,14 @@ export default function Kanban() {
             <button
               type="button"
               onClick={() => setShowNewForm((prev) => !prev)}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-medium transition shadow-sm"
+              className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white rounded-xl text-sm font-semibold transition shadow-md shadow-brand-600/20"
             >
               <Plus className="w-4 h-4" /> New Task
             </button>
           )}
           <button
             onClick={fetchTasks}
-            className="flex items-center gap-2 px-3.5 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-sm font-medium transition shadow-sm"
+            className="flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-semibold transition shadow-sm"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} /> Refresh Tasks
           </button>
@@ -546,7 +550,7 @@ export default function Kanban() {
       {showNewForm && (
         <form
           onSubmit={handleCreateTask}
-          className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-stretch sm:items-center"
+          className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-stretch sm:items-center"
         >
           <input
             type="text"
@@ -555,12 +559,12 @@ export default function Kanban() {
             value={newTaskTitle}
             onChange={(e) => setNewTaskTitle(e.target.value)}
             placeholder="Enter task title..."
-            className="flex-1 px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="flex-1 px-3.5 py-2 text-sm bg-slate-50/60 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
           <select
             value={newTaskPriority}
             onChange={(e) => setNewTaskPriority(e.target.value)}
-            className="px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-700"
+            className="px-3 py-2 text-sm border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-white"
           >
             <option value="low">Low Priority</option>
             <option value="medium">Medium Priority</option>
@@ -569,7 +573,7 @@ export default function Kanban() {
           <button
             type="submit"
             disabled={creatingTask || newTaskTitle.trim().length < 2}
-            className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-medium disabled:opacity-50"
+            className="px-4 py-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white rounded-xl text-sm font-semibold disabled:opacity-50"
           >
             {creatingTask ? 'Saving...' : 'Add Task'}
           </button>
@@ -581,10 +585,13 @@ export default function Kanban() {
           {columnOrder.map((col) => {
             const items = columns[col.id] || [];
             return (
-              <div key={col.id} className="bg-slate-100 rounded-xl p-4 flex flex-col min-h-[500px]">
+              <div
+                key={col.id}
+                className="bg-slate-100/90 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 rounded-2xl p-4 flex flex-col min-h-[500px]"
+              >
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-semibold text-slate-700 text-sm">{col.name}</span>
-                  <span className="bg-white text-slate-500 text-xs font-bold px-2 py-0.5 rounded-full shadow-sm">
+                  <span className="font-bold text-slate-700 dark:text-slate-200 text-sm">{col.name}</span>
+                  <span className="bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-bold px-2.5 py-0.5 rounded-full shadow-sm border border-slate-200/60 dark:border-slate-700">
                     {items.length}
                   </span>
                 </div>
@@ -594,8 +601,8 @@ export default function Kanban() {
                     <div
                       {...provided.droppableProps}
                       ref={provided.innerRef}
-                      className={`flex-1 space-y-3 p-1 rounded-lg transition ${
-                        snapshot.isDraggingOver ? 'bg-slate-200/50' : ''
+                      className={`flex-1 space-y-3 p-1 rounded-xl transition ${
+                        snapshot.isDraggingOver ? 'bg-brand-50/70 dark:bg-brand-950/30' : ''
                       }`}
                     >
                       {items.map((item, index) => (
@@ -606,8 +613,8 @@ export default function Kanban() {
                               {...provided.draggableProps}
                               {...provided.dragHandleProps}
                               onClick={() => setActiveTaskId(Number(item.id))}
-                              className={`bg-white rounded-lg p-4 border border-slate-200 shadow-sm transition hover:shadow-md cursor-pointer ${
-                                snapshot.isDragging ? 'rotate-1 shadow-lg' : ''
+                              className={`bg-white dark:bg-slate-800/95 rounded-xl p-4 border border-slate-200/90 dark:border-slate-700 shadow-sm transition hover:shadow-md hover:-translate-y-0.5 cursor-pointer ${
+                                snapshot.isDragging ? 'rotate-1 shadow-xl ring-2 ring-brand-500/30' : ''
                               }`}
                             >
                               <div className="flex items-center justify-between mb-2">
@@ -616,20 +623,20 @@ export default function Kanban() {
                                   {item.priority}
                                 </span>
                               </div>
-                              <h4 className="font-medium text-slate-800 text-sm mb-2">{item.title}</h4>
+                              <h4 className="font-semibold text-slate-800 dark:text-white text-sm mb-2">{item.title}</h4>
                               {item.assignees?.length > 0 && (
                                 <div className="flex flex-wrap gap-1 mb-2">
                                   {item.assignees.map((a) => (
                                     <span
                                       key={a.id}
-                                      className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600"
+                                      className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200"
                                     >
                                       {a.name.split(' ')[0]}
                                     </span>
                                   ))}
                                 </div>
                               )}
-                              <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-100">
+                              <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-700/70">
                                 <div className="flex items-center gap-2">
                                   <span className="flex items-center gap-1">
                                     <Calendar className="w-3.5 h-3.5" /> {item.days}d
@@ -641,7 +648,7 @@ export default function Kanban() {
                                       e.stopPropagation();
                                       handleMoveTask(item.id, e.target.value);
                                     }}
-                                    className="bg-slate-50 border border-slate-200 text-slate-600 rounded px-1.5 py-0.5 text-[11px] focus:outline-none"
+                                    className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 rounded-lg px-1.5 py-0.5 text-[11px] focus:outline-none"
                                     title="Move task to another column"
                                   >
                                     {columnOrder.map((c) => (
@@ -651,7 +658,7 @@ export default function Kanban() {
                                     ))}
                                   </select>
                                 </div>
-                                <div className="w-6 h-6 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-[10px]">
+                                <div className="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300 flex items-center justify-center font-bold text-[10px]">
                                   T{item.id}
                                 </div>
                               </div>

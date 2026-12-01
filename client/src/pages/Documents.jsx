@@ -840,8 +840,10 @@ export default function Documents() {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">Collaborative Documents</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Collaborative Documents
+          </h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Real-time CRDT multi-user notes synced over WebSockets &amp; persisted to PostgreSQL.
           </p>
         </div>
@@ -853,7 +855,7 @@ export default function Documents() {
               const nextWsId = Number(e.target.value);
               setSelectedWorkspaceId(nextWsId);
             }}
-            className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 shadow-sm"
+            className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-700 dark:text-slate-200 shadow-sm"
           >
             {workspaces.map((ws) => (
               <option key={ws.id} value={ws.id}>
@@ -866,7 +868,7 @@ export default function Documents() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left Pane: Document List & Create Form */}
-        <div className="lg:col-span-4 xl:col-span-3 bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-4">
+        <div className="lg:col-span-4 xl:col-span-3 bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-4 space-y-4">
           <form onSubmit={handleCreateDoc} className="flex gap-2">
             <input
               ref={titleInputRef}
@@ -874,12 +876,12 @@ export default function Documents() {
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="New document title..."
-              className="flex-1 min-w-0 px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
+              className="flex-1 min-w-0 px-3 py-2 text-sm bg-slate-50/60 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
             />
             <button
               type="submit"
               disabled={creating || !newTitle.trim()}
-              className="inline-flex items-center justify-center px-3 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-medium transition disabled:opacity-50"
+              className="inline-flex items-center justify-center px-3 py-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white rounded-xl text-sm font-medium transition shadow-sm disabled:opacity-50"
               title="Create document"
             >
               <Plus className="w-4 h-4" />
@@ -890,7 +892,7 @@ export default function Documents() {
             {loading ? (
               <div className="py-6 text-center text-xs text-slate-400">Loading documents...</div>
             ) : docs.length === 0 ? (
-              <div className="py-6 text-center text-xs text-slate-500">
+              <div className="py-6 text-center text-xs text-slate-500 dark:text-slate-400">
                 No documents yet. Create one above to start collaborating!
               </div>
             ) : (
@@ -900,10 +902,10 @@ export default function Documents() {
                   <div
                     key={doc.id}
                     onClick={() => setSelectedDocId(doc.id)}
-                    className={`group flex items-start justify-between gap-2 p-2.5 rounded-lg cursor-pointer transition border ${
+                    className={`group flex items-start justify-between gap-2 p-2.5 rounded-xl cursor-pointer transition border ${
                       isSelected
-                        ? 'bg-brand-50 border-brand-200 text-brand-900'
-                        : 'bg-white border-transparent hover:bg-slate-50 text-slate-700'
+                        ? 'bg-brand-50/90 dark:bg-brand-950/50 border-brand-200 dark:border-brand-800 text-brand-900 dark:text-brand-200'
+                        : 'bg-transparent border-transparent hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     <div className="flex items-start gap-2.5 min-w-0">
@@ -949,13 +951,13 @@ export default function Documents() {
               onRenameDoc={handleRenameDoc}
             />
           ) : (
-            <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-12 text-center space-y-4">
-              <FileText className="w-10 h-10 text-slate-300 mx-auto" />
+            <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm p-12 text-center space-y-4">
+              <FileText className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
               <div className="space-y-1.5">
-                <h3 className="text-base font-semibold text-slate-700">
+                <h3 className="text-base font-bold text-slate-700 dark:text-slate-200">
                   Select or create a document
                 </h3>
-                <p className="text-sm text-slate-500 max-w-md mx-auto">
+                <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
                   Shared notes update live across every active teammate tab with multi-cursor presence.
                 </p>
               </div>
@@ -964,7 +966,7 @@ export default function Documents() {
                   type="button"
                   disabled={creating || !workspaceId}
                   onClick={handleQuickCreateDoc}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-medium transition shadow-sm disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white rounded-xl text-sm font-semibold transition shadow-md shadow-brand-600/20 disabled:opacity-50"
                 >
                   <Plus className="w-4 h-4" />
                   {creating ? 'Creating...' : 'Create Shared Document'}
@@ -972,7 +974,7 @@ export default function Documents() {
                 <button
                   type="button"
                   onClick={() => titleInputRef.current?.focus()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-medium transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-medium transition"
                 >
                   Name Document First
                 </button>

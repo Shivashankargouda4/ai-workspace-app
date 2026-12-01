@@ -175,8 +175,10 @@ export default function Files() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">File Repository</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            File Repository
+          </h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Tenant-isolated workspace file sharing with authenticated uploads and downloads.
           </p>
         </div>
@@ -189,7 +191,7 @@ export default function Files() {
                 const nextWs = Number(e.target.value);
                 setSelectedWorkspaceId(nextWs);
               }}
-              className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 shadow-sm"
+              className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-700 dark:text-slate-200 shadow-sm"
             >
               {workspaces.map((ws) => (
                 <option key={ws.id} value={ws.id}>
@@ -202,13 +204,13 @@ export default function Files() {
           <button
             type="button"
             onClick={() => loadFiles(workspaceId)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg text-sm font-medium transition shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-semibold transition shadow-sm"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </button>
 
-          <label className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-medium transition shadow-sm cursor-pointer">
+          <label className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white rounded-xl text-sm font-semibold transition shadow-md shadow-brand-600/20 cursor-pointer">
             <Upload className="w-4 h-4" />
             {uploading ? 'Uploading...' : 'Upload File'}
             <input
@@ -223,7 +225,7 @@ export default function Files() {
       </div>
 
       {/* Upload policy notice & Search */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -231,25 +233,25 @@ export default function Files() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search workspace files..."
-            className="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="w-full pl-9 pr-3 py-2 text-sm bg-slate-50/60 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
           />
         </div>
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-slate-500 dark:text-slate-400">
           Max 10 MB • Supports PDF, DOCX, TXT, CSV, JSON, ZIP &amp; images
         </span>
       </div>
 
       {/* File Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
         {loading ? (
-          <div className="p-10 text-center text-sm text-slate-500">Loading workspace files...</div>
+          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">Loading workspace files...</div>
         ) : filteredFiles.length === 0 ? (
           <div className="p-12 text-center space-y-2">
-            <FolderOpen className="w-10 h-10 text-slate-300 mx-auto" />
-            <h3 className="text-base font-semibold text-slate-700">
+            <FolderOpen className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto" />
+            <h3 className="text-base font-bold text-slate-700 dark:text-slate-200">
               {files.length === 0 ? 'No files uploaded yet' : 'No matching files'}
             </h3>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               {files.length === 0
                 ? 'Click "Upload File" above to share documents cleanly inside your workspace.'
                 : 'Try adjusting your search query.'}
@@ -259,7 +261,7 @@ export default function Files() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
+                <tr className="bg-slate-50/80 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                   <th className="py-3 px-6">File Name</th>
                   <th className="py-3 px-6">Type</th>
                   <th className="py-3 px-6">Size</th>
@@ -268,14 +270,14 @@ export default function Files() {
                   <th className="py-3 px-6 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-sm">
+              <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800 text-sm">
                 {filteredFiles.map((file) => {
                   const Icon = getFileIcon(file.mime_type || '');
                   return (
-                    <tr key={file.id} className="hover:bg-slate-50/70 transition">
-                      <td className="py-3.5 px-6 font-medium text-slate-800">
+                    <tr key={file.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition">
+                      <td className="py-3.5 px-6 font-semibold text-slate-800 dark:text-slate-100">
                         <div className="flex items-center gap-2.5">
-                          <div className="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+                          <div className="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                             <Icon className="w-4 h-4" />
                           </div>
                           <span className="truncate max-w-xs" title={file.name}>
@@ -283,14 +285,14 @@ export default function Files() {
                           </span>
                         </div>
                       </td>
-                      <td className="py-3.5 px-6 text-xs text-slate-500 font-mono">
+                      <td className="py-3.5 px-6 text-xs text-slate-500 dark:text-slate-400 font-mono">
                         {file.mime_type || 'unknown'}
                       </td>
-                      <td className="py-3.5 px-6 text-slate-600">{formatBytes(file.size)}</td>
-                      <td className="py-3.5 px-6 text-slate-600">
+                      <td className="py-3.5 px-6 text-slate-600 dark:text-slate-300">{formatBytes(file.size)}</td>
+                      <td className="py-3.5 px-6 text-slate-600 dark:text-slate-300">
                         {file.uploader_name || file.uploader_email || 'Member'}
                       </td>
-                      <td className="py-3.5 px-6 text-slate-500 text-xs">
+                      <td className="py-3.5 px-6 text-slate-500 dark:text-slate-400 text-xs">
                         {new Date(file.created_at).toLocaleString()}
                       </td>
                       <td className="py-3.5 px-6 text-right">

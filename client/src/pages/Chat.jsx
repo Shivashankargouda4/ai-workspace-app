@@ -209,23 +209,23 @@ export default function Chat() {
   const teammates = (members || []).filter((m) => m.id !== user?.id);
 
   return (
-    <div className="h-[calc(100vh-8rem)] bg-white rounded-xl border border-slate-200 shadow-sm flex overflow-hidden">
+    <div className="h-[calc(100vh-8rem)] bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-lg flex overflow-hidden">
       {/* Channels & Direct Messages Sidebar */}
-      <div className="hidden md:flex w-64 border-r border-slate-200 bg-slate-50 flex-col shrink-0">
-        <div className="p-4 border-b border-slate-200 flex items-center justify-between">
-          <h3 className="font-semibold text-slate-800 text-sm">Channels</h3>
+      <div className="hidden md:flex w-64 border-r border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-950/60 flex-col shrink-0">
+        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 className="font-bold text-slate-800 dark:text-white text-sm">Channels</h3>
           <button
             type="button"
             onClick={() => setShowNewChannel((p) => !p)}
             title="Create channel"
-            className="p-1 text-slate-500 hover:text-brand-600 hover:bg-white rounded"
+            className="p-1 text-slate-500 dark:text-slate-400 hover:text-brand-600 hover:bg-white dark:hover:bg-slate-800 rounded-lg transition"
           >
             <Plus className="w-4 h-4" />
           </button>
         </div>
 
         {showNewChannel && (
-          <form onSubmit={handleCreateChannel} className="p-2.5 border-b border-slate-200 bg-white flex gap-1.5">
+          <form onSubmit={handleCreateChannel} className="p-2.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-1.5">
             <input
               type="text"
               required
@@ -233,12 +233,12 @@ export default function Chat() {
               value={newChannelName}
               onChange={(e) => setNewChannelName(e.target.value)}
               placeholder="e.g. sprint-qa"
-              className="flex-1 min-w-0 px-2.5 py-1 text-xs border border-slate-200 rounded focus:outline-none focus:ring-1 focus:ring-brand-500"
+              className="flex-1 min-w-0 px-2.5 py-1 text-xs border border-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-500"
             />
             <button
               type="submit"
               disabled={creatingChannel}
-              className="px-2 py-1 bg-brand-600 text-white rounded text-xs font-medium disabled:opacity-50"
+              className="px-2.5 py-1 bg-brand-600 text-white rounded-lg text-xs font-medium disabled:opacity-50"
             >
               Add
             </button>
@@ -251,10 +251,10 @@ export default function Chat() {
               <button
                 key={ch.id}
                 onClick={() => setCurrentChannelId(ch.id)}
-                className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg font-medium text-sm transition ${
+                className={`w-full flex items-center gap-2 px-3 py-2 rounded-xl font-medium text-sm transition ${
                   currentChannelId === ch.id
-                    ? 'bg-brand-50 text-brand-700 shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    ? 'bg-gradient-to-r from-brand-500/15 to-indigo-500/15 text-brand-700 dark:text-brand-300 font-semibold shadow-sm'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                 }`}
               >
                 <Hash className="w-4 h-4 text-slate-400 shrink-0" />
@@ -265,7 +265,7 @@ export default function Chat() {
 
           {/* Direct Messages Section */}
           <div>
-            <div className="px-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div className="px-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
               Direct Messages
             </div>
             {teammates.length === 0 ? (
@@ -282,10 +282,10 @@ export default function Chat() {
                       onClick={() =>
                         existingDm ? setCurrentChannelId(existingDm.id) : handleOpenDm(m.id)
                       }
-                      className={`w-full flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm transition ${
+                      className={`w-full flex items-center gap-2 px-3 py-1.5 rounded-xl text-sm transition ${
                         isActive
-                          ? 'bg-brand-50 text-brand-700 font-medium shadow-sm'
-                          : 'text-slate-600 hover:bg-slate-100'
+                          ? 'bg-gradient-to-r from-brand-500/15 to-indigo-500/15 text-brand-700 dark:text-brand-300 font-semibold shadow-sm'
+                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
                       <MessageCircle className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
@@ -302,13 +302,13 @@ export default function Chat() {
       {/* Chat Messages Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Header */}
-        <div className="h-14 border-b border-slate-200 px-3 sm:px-6 flex items-center justify-between gap-2">
+        <div className="h-14 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 min-w-0">
             <select
               value={currentChannelId || ''}
               onChange={(e) => setCurrentChannelId(Number(e.target.value))}
               aria-label="Select channel"
-              className="md:hidden text-sm font-semibold text-slate-800 bg-slate-100 py-1 px-2 rounded border border-slate-200 focus:outline-none max-w-[200px]"
+              className="md:hidden text-sm font-semibold text-slate-800 dark:text-white bg-slate-100 dark:bg-slate-800 py-1 px-2 rounded-lg border border-slate-200 dark:border-slate-700 focus:outline-none max-w-[200px]"
             >
               {channels.map((ch) => (
                 <option key={ch.id} value={ch.id}>
@@ -316,13 +316,13 @@ export default function Chat() {
                 </option>
               ))}
             </select>
-            <span className="hidden md:inline font-semibold text-slate-800 text-sm truncate">
+            <span className="hidden md:inline font-bold text-slate-800 dark:text-white text-sm truncate">
               {currentChannelLabel}
             </span>
           </div>
           <span
-            className={`text-[11px] sm:text-xs font-medium flex items-center gap-1.5 shrink-0 ${
-              connected ? 'text-emerald-600' : 'text-slate-400'
+            className={`text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 shrink-0 px-2.5 py-1 rounded-full ${
+              connected ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400' : 'text-slate-400'
             }`}
           >
             <span
@@ -335,7 +335,7 @@ export default function Chat() {
         </div>
 
         {/* Message Feed */}
-        <div className="flex-1 p-6 overflow-y-auto space-y-4 bg-slate-50/50">
+        <div className="flex-1 p-6 overflow-y-auto space-y-4 bg-slate-50/50 dark:bg-slate-950/40">
           {messages.length === 0 ? (
             <div className="py-12 text-center text-xs text-slate-400">
               No messages in {currentChannelLabel} yet. Say hello!
@@ -353,14 +353,14 @@ export default function Chat() {
               return (
                 <div key={msg.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-xs font-semibold text-slate-700">{msg.sender_name}</span>
+                    <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">{msg.sender_name}</span>
                     <span className="text-[10px] text-slate-400">{timeStr}</span>
                   </div>
                   <div
                     className={`px-4 py-2.5 rounded-2xl text-sm max-w-md shadow-sm ${
                       isMe
-                        ? 'bg-brand-600 text-white rounded-br-none'
-                        : 'bg-white border border-slate-200 text-slate-800 rounded-bl-none'
+                        ? 'bg-gradient-to-r from-brand-600 to-indigo-600 text-white rounded-br-none shadow-brand-600/20'
+                        : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 rounded-bl-none'
                     }`}
                   >
                     {msg.content}
@@ -378,18 +378,18 @@ export default function Chat() {
         </div>
 
         {/* Input Field */}
-        <form onSubmit={handleSend} className="p-4 border-t border-slate-200 bg-white flex gap-3">
+        <form onSubmit={handleSend} className="p-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex gap-3">
           <input
             type="text"
             value={inputText}
             onChange={handleInputChange}
             placeholder={`Message ${currentChannelLabel}...`}
-            className="flex-1 px-4 py-2.5 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"
+            className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm"
           />
           <button
             type="submit"
             disabled={!inputText.trim() || !connected}
-            className="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-lg transition font-medium flex items-center gap-2 text-sm shadow-sm disabled:opacity-50"
+            className="bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white px-5 py-2.5 rounded-xl transition font-semibold flex items-center gap-2 text-sm shadow-md shadow-brand-600/20 disabled:opacity-50"
           >
             <Send className="w-4 h-4" />
             <span className="hidden sm:inline">Send</span>

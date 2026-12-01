@@ -195,12 +195,14 @@ export default function Team() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">Team &amp; Organization</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Team &amp; Organization
+          </h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
             Active Organization:{' '}
-            <span className="font-semibold text-slate-700">{organization?.name || 'Workspace'}</span>
+            <span className="font-semibold text-slate-700 dark:text-slate-200">{organization?.name || 'Workspace'}</span>
             {' • '}Role:{' '}
-            <span className="capitalize font-medium text-brand-600">{currentUserRole}</span>
+            <span className="capitalize font-semibold text-brand-600 dark:text-brand-400">{currentUserRole}</span>
           </p>
         </div>
 
@@ -211,7 +213,7 @@ export default function Team() {
               <select
                 value={orgId || ''}
                 onChange={(e) => selectOrg(Number(e.target.value))}
-                className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-sm text-slate-700 shadow-sm"
+                className="px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-700 dark:text-slate-200 shadow-sm"
               >
                 {organizations.map((org) => (
                   <option key={org.id} value={org.id}>
@@ -231,7 +233,7 @@ export default function Team() {
                 ? 'Sole Admin cannot exit. Another Admin must exist first.'
                 : `Exit ${organization?.name || 'organization'}`
             }
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 rounded-lg text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-600 text-rose-600 dark:text-rose-400 hover:text-white border border-rose-200 dark:border-rose-800 rounded-xl text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <LogOut className="w-4 h-4" />
             {leavingOrg ? 'Exiting...' : 'Exit Group'}
@@ -241,22 +243,24 @@ export default function Team() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Invite Team Member */}
-        <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-4">
           <div className="flex items-center gap-2.5">
-            <UserPlus className="w-5 h-5 text-brand-600" />
-            <h3 className="font-semibold text-slate-800 text-base">Invite a Team Member</h3>
+            <div className="p-2 rounded-xl bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400">
+              <UserPlus className="w-5 h-5" />
+            </div>
+            <h3 className="font-bold text-slate-900 dark:text-white text-base">Invite a Team Member</h3>
           </div>
 
           {canInvite ? (
             <>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Generate a single-use cryptographic invite link. Send it to a registered teammate (or have them register first) and open the link to join{' '}
-                <strong>{organization?.name}</strong>.
+                <strong className="text-slate-700 dark:text-slate-200">{organization?.name}</strong>.
               </p>
 
               <form onSubmit={handleGenerateInvite} className="space-y-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                     Teammate Email
                   </label>
                   <input
@@ -265,16 +269,16 @@ export default function Team() {
                     value={inviteEmail}
                     onChange={(e) => setInviteEmail(e.target.value)}
                     placeholder="teammate@example.com"
-                    className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full px-3.5 py-2 text-sm bg-slate-50/60 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-600 mb-1">Role</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">Role</label>
                   <select
                     value={inviteRole}
                     onChange={(e) => setInviteRole(e.target.value)}
-                    className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-700"
+                    className="w-full px-3.5 py-2 text-sm border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-white"
                   >
                     <option value="member">Member (tasks, chat, docs, files)</option>
                     <option value="manager">Manager (+ workspaces &amp; invites)</option>
@@ -285,7 +289,7 @@ export default function Team() {
                 <button
                   type="submit"
                   disabled={creatingInvite}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-semibold transition shadow-sm disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white rounded-xl text-sm font-semibold transition shadow-md shadow-brand-600/20 disabled:opacity-50"
                 >
                   <UserPlus className="w-4 h-4" />
                   {creatingInvite ? 'Generating...' : 'Generate Invite Link'}
@@ -374,17 +378,19 @@ export default function Team() {
         </div>
 
         {/* Join Another Organization */}
-        <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm space-y-4">
+        <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm space-y-4">
           <div className="flex items-center gap-2.5">
-            <KeyRound className="w-5 h-5 text-emerald-600" />
-            <h3 className="font-semibold text-slate-800 text-base">Join Another Organization</h3>
+            <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+              <KeyRound className="w-5 h-5" />
+            </div>
+            <h3 className="font-bold text-slate-900 dark:text-white text-base">Join Another Organization</h3>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Have an invite link or token from another team? Paste it below to join their organization and switch into it.
           </p>
           <form onSubmit={handleJoinOrg} className="space-y-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-600 mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
                 Invite URL or Token
               </label>
               <input
@@ -395,16 +401,16 @@ export default function Team() {
                   if (joinFeedback) setJoinFeedback(null);
                 }}
                 placeholder="Paste copied link e.g. http://localhost:5000/invite/abc123..."
-                className="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full px-3.5 py-2 text-sm bg-slate-50/60 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             {joinFeedback && (
               <div
-                className={`p-3 rounded-lg text-xs flex items-start gap-2 border ${
+                className={`p-3 rounded-xl text-xs flex items-start gap-2 border ${
                   joinFeedback.type === 'error'
-                    ? 'bg-rose-50 border-rose-200 text-rose-700'
-                    : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                    ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300'
+                    : 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
                 }`}
               >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -415,7 +421,7 @@ export default function Team() {
             <button
               type="submit"
               disabled={joining || !joinInput.trim()}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-semibold transition shadow-sm disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 dark:bg-emerald-600 hover:bg-slate-800 dark:hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold transition shadow-sm disabled:opacity-50"
             >
               {joining ? 'Joining...' : 'Accept Invite'}
             </button>
@@ -424,11 +430,11 @@ export default function Team() {
       </div>
 
       {/* Members Directory */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div className="bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-slate-500" />
-            <h3 className="font-semibold text-slate-800 text-base">
+            <Users className="w-5 h-5 text-slate-500 dark:text-slate-400" />
+            <h3 className="font-bold text-slate-900 dark:text-white text-base">
               Members ({members.length})
             </h3>
           </div>
@@ -436,7 +442,7 @@ export default function Team() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 text-slate-500 text-xs font-semibold uppercase tracking-wider border-b border-slate-200">
+              <tr className="bg-slate-50/80 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
                 <th className="py-3 px-6">Member</th>
                 <th className="py-3 px-6">Email</th>
                 <th className="py-3 px-6">Role</th>
@@ -444,14 +450,26 @@ export default function Team() {
                 <th className="py-3 px-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200 text-sm">
+            <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800 text-sm">
               {members.map((m) => {
                 const canRemoveThisMember =
                   canInvite && m.id !== user?.id && (currentUserRole === 'admin' || m.role !== 'admin');
+                const avatarSrc =
+                  m.avatar_url ||
+                  `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(m.name || 'Member')}`;
                 return (
-                  <tr key={m.id} className="hover:bg-slate-50/70">
-                    <td className="py-3.5 px-6 font-medium text-slate-800">{m.name}</td>
-                    <td className="py-3.5 px-6 text-slate-600">{m.email}</td>
+                  <tr key={m.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
+                    <td className="py-3.5 px-6 font-semibold text-slate-800 dark:text-slate-100">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={avatarSrc}
+                          alt={m.name}
+                          className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700 bg-white shrink-0"
+                        />
+                        <span>{m.name}</span>
+                      </div>
+                    </td>
+                    <td className="py-3.5 px-6 text-slate-600 dark:text-slate-300">{m.email}</td>
                     <td className="py-3.5 px-6">
                       <span
                         className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${
@@ -461,7 +479,7 @@ export default function Team() {
                         {m.role}
                       </span>
                     </td>
-                    <td className="py-3.5 px-6 text-xs text-slate-500">
+                    <td className="py-3.5 px-6 text-xs text-slate-500 dark:text-slate-400">
                       {m.joined_at ? new Date(m.joined_at).toLocaleDateString() : '—'}
                     </td>
                     <td className="py-3.5 px-6 text-right">
