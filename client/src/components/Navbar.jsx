@@ -199,7 +199,7 @@ export default function Navbar() {
 
           {/* Notifications Dropdown Popover */}
           {openMenu === 'notifications' && (
-            <div className="absolute right-0 top-14 w-80 sm:w-96 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden">
+            <div className="absolute right-0 top-14 w-80 sm:w-96 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden animate-pop-in origin-top-right">
               <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/90 dark:bg-slate-800/70">
                 <span className="text-sm font-bold text-slate-800 dark:text-white">Notifications</span>
                 {(visibleRiskAlerts.length > 0 || unreadDb > 0) && (
@@ -257,7 +257,7 @@ export default function Navbar() {
 
           {/* Profile Dropdown Popover */}
           {openMenu === 'profile' && (
-            <div className="absolute right-0 top-14 w-72 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden">
+            <div className="absolute right-0 top-14 w-72 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl z-50 overflow-hidden animate-pop-in origin-top-right">
               <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/60 space-y-1.5">
                 <div className="flex items-center gap-2.5">
                   <UserIcon className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" />

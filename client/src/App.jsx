@@ -54,33 +54,39 @@ function ProtectedShell() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col relative overflow-x-hidden">
+      {/* Subtle ambient background accents */}
+      <div className="pointer-events-none fixed -top-32 right-0 w-96 h-96 rounded-full bg-brand-400/10 dark:bg-brand-500/10 blur-3xl -z-10" />
+      <div className="pointer-events-none fixed bottom-0 left-48 w-96 h-96 rounded-full bg-indigo-400/10 dark:bg-indigo-500/10 blur-3xl -z-10" />
+
       <Navbar />
       <div className="flex flex-1">
         <Sidebar />
         <main className="flex-1 p-3 sm:p-6 md:p-8 pb-20 md:pb-8 max-w-7xl mx-auto w-full min-w-0">
-          <Suspense fallback={<PageFallback />}>
-            <Routes>
-              <Route path="/invite/:token" element={<InviteAccept />} />
-              {!hasOrg ? (
-                <Route path="*" element={<WorkspaceOnboarding onWorkspaceReady={refreshWorkspace} />} />
-              ) : (
-                <>
-                  <Route path="/" element={<Dashboard />} />
-                  <Route path="/kanban" element={<Kanban />} />
-                  <Route path="/chat" element={<Chat />} />
-                  <Route path="/documents" element={<Documents />} />
-                  <Route path="/code" element={<CodeStudio />} />
-                  <Route path="/meet" element={<Meet />} />
-                  <Route path="/meet/:roomCode" element={<Meet />} />
-                  <Route path="/files" element={<Files />} />
-                  <Route path="/analytics" element={<Analytics />} />
-                  <Route path="/team" element={<Team />} />
-                  <Route path="*" element={<Navigate to="/" replace />} />
-                </>
-              )}
-            </Routes>
-          </Suspense>
+          <div key={location.pathname} className="animate-fade-up">
+            <Suspense fallback={<PageFallback />}>
+              <Routes>
+                <Route path="/invite/:token" element={<InviteAccept />} />
+                {!hasOrg ? (
+                  <Route path="*" element={<WorkspaceOnboarding onWorkspaceReady={refreshWorkspace} />} />
+                ) : (
+                  <>
+                    <Route path="/" element={<Dashboard />} />
+                    <Route path="/kanban" element={<Kanban />} />
+                    <Route path="/chat" element={<Chat />} />
+                    <Route path="/documents" element={<Documents />} />
+                    <Route path="/code" element={<CodeStudio />} />
+                    <Route path="/meet" element={<Meet />} />
+                    <Route path="/meet/:roomCode" element={<Meet />} />
+                    <Route path="/files" element={<Files />} />
+                    <Route path="/analytics" element={<Analytics />} />
+                    <Route path="/team" element={<Team />} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                  </>
+                )}
+              </Routes>
+            </Suspense>
+          </div>
         </main>
       </div>
     </div>

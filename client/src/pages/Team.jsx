@@ -458,13 +458,13 @@ export default function Team() {
                   m.avatar_url ||
                   `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(m.name || 'Member')}`;
                 return (
-                  <tr key={m.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
+                  <tr key={m.id} className="group hover:bg-slate-50/70 dark:hover:bg-slate-800/50 transition-colors">
                     <td className="py-3.5 px-6 font-semibold text-slate-800 dark:text-slate-100">
                       <div className="flex items-center gap-3">
                         <img
                           src={avatarSrc}
                           alt={m.name}
-                          className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700 bg-white shrink-0"
+                          className="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700 bg-white shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:ring-2 group-hover:ring-brand-500/30"
                         />
                         <span>{m.name}</span>
                       </div>

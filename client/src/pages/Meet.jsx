@@ -1318,7 +1318,7 @@ export default function Meet() {
             {meetings.map((m) => (
               <div
                 key={m.id}
-                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-400 bg-slate-50/70 dark:bg-slate-800/50 flex flex-col justify-between gap-3 transition"
+                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-400 hover:shadow-lg bg-slate-50/70 dark:bg-slate-800/50 flex flex-col justify-between gap-3 card-interactive"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>

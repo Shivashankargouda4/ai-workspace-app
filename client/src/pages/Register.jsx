@@ -28,13 +28,13 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-sky-950 flex items-center justify-center p-4">
-      <div className="pointer-events-none absolute -top-28 -left-28 w-96 h-96 rounded-full bg-brand-500/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-indigo-500/20 blur-3xl" />
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-sky-950 animate-gradient-x flex items-center justify-center p-4">
+      <div className="pointer-events-none absolute -top-28 -left-28 w-96 h-96 rounded-full bg-brand-500/25 blur-3xl animate-float-slow" />
+      <div className="pointer-events-none absolute -bottom-32 -right-24 w-[28rem] h-[28rem] rounded-full bg-indigo-500/25 blur-3xl animate-float-slow" style={{ animationDelay: '2.5s' }} />
 
-      <div className="relative max-w-md w-full bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-8">
+      <div className="relative max-w-md w-full bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/25 p-8 animate-fade-up">
         <div className="text-center mb-7">
-          <div className="w-14 h-14 bg-gradient-to-br from-brand-500 to-indigo-600 rounded-2xl flex items-center justify-center text-white font-extrabold text-2xl mx-auto shadow-lg shadow-brand-600/30 mb-4">
+          <div className="w-14 h-14 bg-gradient-to-br from-brand-500 via-indigo-500 to-purple-600 animate-gradient-x rounded-2xl flex items-center justify-center text-white font-extrabold text-2xl mx-auto shadow-lg shadow-brand-600/35 mb-4 transition-transform duration-300 hover:scale-110 hover:rotate-3">
             W
           </div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-brand-50 text-brand-700 border border-brand-200/70 mb-2">

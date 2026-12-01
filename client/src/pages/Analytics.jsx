@@ -84,22 +84,22 @@ export default function Analytics() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div className="relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-lg transition-all">
+        <div className="relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-xl card-interactive animate-fade-up">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-slate-600 to-slate-400" />
           <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Project Tasks</span>
           <p className="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">{data?.summary?.total_tasks || 0}</p>
         </div>
-        <div className="relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-lg transition-all">
+        <div style={{ animationDelay: '75ms' }} className="relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-xl card-interactive animate-fade-up">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-400" />
           <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Completion Rate</span>
           <p className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">{data?.summary?.completion_rate || 0}%</p>
         </div>
-        <div className="relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-lg transition-all">
+        <div style={{ animationDelay: '150ms' }} className="relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-xl card-interactive animate-fade-up">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-500 to-indigo-500" />
           <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Completed Tasks</span>
           <p className="text-3xl font-extrabold text-brand-600 dark:text-brand-400 mt-2">{data?.summary?.completed_tasks || 0}</p>
         </div>
-        <div className="relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-lg transition-all">
+        <div style={{ animationDelay: '225ms' }} className="relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-xl card-interactive animate-fade-up">
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 to-pink-500" />
           <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Overdue Tasks</span>
           <p className="text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-2">{data?.summary?.overdue_tasks || 0}</p>

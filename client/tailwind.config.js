@@ -25,7 +25,31 @@ export default {
           900: '#0c4a6e',
           950: '#082f49',
         }
-      }
+      },
+      keyframes: {
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(14px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        popIn: {
+          '0%': { opacity: '0', transform: 'scale(0.95)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        floatSlow: {
+          '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+          '50%': { transform: 'translateY(-14px) scale(1.04)' },
+        },
+        gradientFlow: {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
+      },
+      animation: {
+        'fade-up': 'fadeUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'pop-in': 'popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'float-slow': 'floatSlow 7s ease-in-out infinite',
+        'gradient-flow': 'gradientFlow 8s ease infinite',
+      },
     },
   },
   plugins: [],

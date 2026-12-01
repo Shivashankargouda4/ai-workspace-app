@@ -225,14 +225,15 @@ export default function Dashboard() {
           return (
             <div
               key={idx}
-              className="relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
+              style={{ animationDelay: `${idx * 75}ms` }}
+              className="group relative overflow-hidden bg-white/95 dark:bg-slate-900/90 backdrop-blur-sm rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-xl card-interactive animate-fade-up"
             >
               <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${stat.accent}`} />
               <div className="flex items-center justify-between pt-1">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {stat.title}
                 </span>
-                <div className={`p-2.5 rounded-xl ${stat.bg}`}>
+                <div className={`p-2.5 rounded-xl ${stat.bg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
                   <Icon className={`w-5 h-5 ${stat.color}`} />
                 </div>
               </div>
@@ -247,8 +248,9 @@ export default function Dashboard() {
       </div>
 
       {/* Predictive ML Insights Card */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-slate-950 via-indigo-950 to-sky-950 rounded-2xl p-6 text-white shadow-xl border border-indigo-500/20">
-        <div className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-brand-400/15 blur-2xl" />
+      <div className="relative overflow-hidden bg-gradient-to-r from-slate-950 via-indigo-900 to-sky-900 animate-gradient-x rounded-2xl p-6 text-white shadow-xl border border-indigo-400/25">
+        <div className="pointer-events-none absolute -right-10 -top-10 w-52 h-52 rounded-full bg-brand-400/20 blur-2xl animate-float-slow" />
+        <div className="pointer-events-none absolute -left-10 -bottom-12 w-40 h-40 rounded-full bg-indigo-400/15 blur-2xl animate-float-slow" style={{ animationDelay: '2s' }} />
         <div className="relative flex flex-wrap items-center justify-between gap-3 mb-2">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-xl bg-white/10 border border-white/15">

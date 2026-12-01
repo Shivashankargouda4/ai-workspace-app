@@ -42,14 +42,14 @@ export default function Sidebar() {
                   to={item.path}
                   end={item.path === '/'}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
+                    `group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
                       isActive
-                        ? 'bg-gradient-to-r from-brand-500 to-indigo-600 text-white shadow-lg shadow-brand-600/25 font-semibold'
-                        : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                        ? 'bg-gradient-to-r from-brand-500 via-indigo-600 to-brand-500 animate-gradient-x text-white shadow-lg shadow-brand-600/30 font-semibold scale-[1.01]'
+                        : 'text-slate-400 hover:bg-white/10 hover:text-white hover:translate-x-1'
                     }`
                   }
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-5 h-5 transition-transform duration-200 group-hover:scale-110" />
                   {item.name}
                 </NavLink>
               );

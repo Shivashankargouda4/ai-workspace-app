@@ -613,8 +613,8 @@ export default function Kanban() {
                               {...provided.draggableProps}
                               {...provided.dragHandleProps}
                               onClick={() => setActiveTaskId(Number(item.id))}
-                              className={`bg-white dark:bg-slate-800/95 rounded-xl p-4 border border-slate-200/90 dark:border-slate-700 shadow-sm transition hover:shadow-md hover:-translate-y-0.5 cursor-pointer ${
-                                snapshot.isDragging ? 'rotate-1 shadow-xl ring-2 ring-brand-500/30' : ''
+                              className={`bg-white dark:bg-slate-800/95 rounded-xl p-4 border border-slate-200/90 dark:border-slate-700 shadow-sm card-interactive hover:shadow-lg hover:border-brand-300 dark:hover:border-brand-700 cursor-pointer ${
+                                snapshot.isDragging ? 'rotate-2 scale-[1.02] shadow-2xl ring-2 ring-brand-500/40' : ''
                               }`}
                             >
                               <div className="flex items-center justify-between mb-2">

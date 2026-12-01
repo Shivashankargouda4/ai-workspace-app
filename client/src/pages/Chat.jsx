@@ -351,7 +351,7 @@ export default function Chat() {
                 : 'Now';
 
               return (
-                <div key={msg.id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
+                <div key={msg.id} className={`flex flex-col animate-pop-in ${isMe ? 'items-end' : 'items-start'}`}>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">{msg.sender_name}</span>
                     <span className="text-[10px] text-slate-400">{timeStr}</span>
